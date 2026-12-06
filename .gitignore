@@ -4,9 +4,12 @@
 # to the public repo / live website.
 # =====================================================
 
-# Internal documentation — kept private, shared via email only
+# Internal documentation — kept private, never published to the live site
 cms-user-guide.html
 admin-handbook.html
+code-companion.html
+learning-roadmap.html
+learning-roadmap.md
 
 # Draft files (snapshots of in-progress changes — useful locally, not for the live site)
 index-draft-*.html
