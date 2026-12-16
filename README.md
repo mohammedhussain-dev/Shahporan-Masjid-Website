@@ -1,121 +1,52 @@
-# Shahporan Masjid — Website Upgrade
+Shahporan Masjid Website
 
-A single-file, modern static rebuild of the Shahporan Masjid website. Everything
-lives inside `index.html` (HTML + Tailwind via CDN + vanilla JS). No build step,
-no framework, no dependencies to install.
+The official website of Shahporan Masjid & Islamic Centre, a registered charity on Hackney Road, East London.
 
-## What's included
+🌐 Live site: shahporanmasjid.uk
 
-Every section from the original site, plus four new features you asked for:
+The site is live and used by the masjid's community every day for prayer times, the Friday khutbah livestream, events and donations. It handles around 5,000 requests a day.
 
-- **Live next-prayer countdown** in the top bar
-- **Events & announcements** section (editable list)
-- **Hijri date** alongside Gregorian in the top bar
-- **Dark mode toggle** (remembers the user's choice)
+What it does
 
-All existing pages have been consolidated as anchored sections on one scrollable
-page: Home, About, Prayer Times, Madrasah, Weekly Circles, Activities, Events,
-About Islam, Downloads, Donate, Contact, Newsletter, Footer.
+Prayer times
 
-## Hosting
+Today's prayer start and Jamā'ah times, pulled from the masjid's official MasjidBox timetable.
+A live countdown to the next prayer in the top bar, with the Hijri date shown alongside the Gregorian date.
+A full monthly timetable and downloadable PDF timetables, including Ramadan.
 
-Just upload `index.html` anywhere. Recommended free options:
+Community
 
-- **Netlify** — drag-and-drop the file at app.netlify.com/drop
-- **Vercel** — `vercel deploy` after putting the file in a folder
-- **GitHub Pages** — push to a repo, enable Pages in settings
-- **Cloudflare Pages** — connect a repo or upload directly
-- Or any cheap shared host (Hostinger, Namecheap, etc.) — just FTP the file
+The Friday khutbah livestream on the masjid's YouTube channel.
+Pages for the Madrasah, the weekly study circles, activities, events and an introduction to Islam.
+A noticeboard for event posters and flyers.
+Downloadable forms for Madrasah admission, Nikah bookings and more.
 
-To keep the existing domain `shahporanmasjid.uk`, point its A/CNAME record at
-your new host once you're ready to switch over.
+Donations & contact
 
-## Wiring up MasjidBox (proper)
+Online donations through SumUp (card, Apple Pay and Google Pay), plus bank transfer details.
+A contact form that sends messages straight to the masjid's inbox through Web3Forms.
 
-MasjidBox does **not** offer a public JSON API ([their support article](https://support.masjidbox.com/does-masjidbox-have-a-public-api-for-prayer-times-sfnfd)),
-so prayer-time data comes from two sources:
+Staff editing
 
-1. **The MasjidBox iframe** — embedded directly in the Prayer Times section.
-   Always shows the masjid's exact official times.
-2. **The per-prayer cards + countdown** — these need numeric data, so they
-   use the Aladhan API as a fallback, **OR** values you paste in manually.
+Masjid staff can sign in and update events, downloads and other content in the page itself, without touching code.
+Staff sign in through Netlify Identity, and saved edits are committed to this repository through Netlify's Git Gateway, so no passwords or GitHub tokens are stored in the site's code.
+Edits from staff can be reviewed by an admin before they go live.
 
-The fallback is now configured for **UK + Hanafi**:
-- Coordinates: 51.5292°N, -0.0686°E (Hackney)
-- Method: 3 (Muslim World League)
-- Asr: Hanafi (later)
+Design
 
-If those still don't match the masjid's printed times, you have two options:
+Mobile-friendly, with a slide-down menu on phones.
+Dark mode that remembers each visitor's choice.
+Accessible markup: semantic HTML, alt text and labelled buttons.
+Built with
+Area	Technology
+Frontend	HTML, Tailwind CSS, vanilla JavaScript
+Hosting	Netlify
+Staff sign-in & editing	Netlify Identity, Git Gateway
+Prayer times	MasjidBox embed, Aladhan API
+Forms & payments	Web3Forms, SumUp
+Development	AI-assisted development
+My role
 
-### Option A — paste the official MasjidBox widget
+I'm the masjid's web developer. I planned and built this site to replace the masjid's old one, set up the hosting and domain, connected the prayer timetable, donation and contact services, and built the staff editing system so the masjid can keep the site up to date themselves. I continue to maintain it.
 
-1. Log into your MasjidBox admin → **Settings → Embed / Widget**
-2. Copy the embed snippet (usually `<script>` + `<masjidbox-widget>`)
-3. In `index.html` find `★ MASJIDBOX WIDGET PLACEHOLDER ★`
-4. Replace the `<iframe>` below it with that snippet
-
-The full monthly timetable will then render natively in MasjidBox's own UI.
-
-### Option B — manually set the cards/countdown times (most accurate)
-
-Open `index.html`, search for `MASJID_MANUAL_TIMES` and set it to the day's
-times from MasjidBox / your printed timetable:
-
-```js
-window.MASJID_MANUAL_TIMES = {
-  Fajr:'04:23', Sunrise:'05:50', Dhuhr:'13:05', Asr:'17:45',
-  Maghrib:'20:15', Isha:'21:45',
-  jamaah: { Fajr:'05:00', Dhuhr:'13:30', Asr:'18:00', Maghrib:'20:20', Isha:'22:00' }
-};
-```
-
-Or set a full month at once via `window.MASJID_MONTHLY_TIMES` (keyed by
-`YYYY-MM-DD`). The site will pick today's entry automatically.
-
-### Tuning the API method
-
-If you want to try a different calculation than MWL, change `PRAYER_API.method`
-in `index.html`. UK options that some masjids use:
-
-| Method | Name | When |
-| :--- | :--- | :--- |
-| 3 | Muslim World League (default) | General UK use |
-| 15 | Moonsighting Committee Worldwide | Some UK Hanafi masjids |
-| 8 | Gulf Region | Some Gulf-aligned masjids |
-| 5 | Egyptian General Authority | Older convention |
-
-## Editing the site
-
-Open `index.html` in any text editor. The most common edits:
-
-| What to change                | Where                                           |
-| ------------------------------ | ----------------------------------------------- |
-| Jumu'ah times                  | Hero card — search "1:20 PM" and "2:10 PM"     |
-| Events list                    | `window.MASJID_EVENTS` array near bottom of JS |
-| Downloads list                 | `window.MASJID_DOWNLOADS` array                |
-| Jamā'ah offsets                | `JAMAAH_OFFSETS` object in JS                  |
-| Phone / email / address        | Contact section                                |
-| Bank details                   | Donate section + Footer                        |
-| Colours                        | `tailwind.config` block in `<head>`            |
-
-## Forms
-
-- **Contact form** — currently opens the user's email client (mailto). To use a
-  hosted backend, swap to [Formspree](https://formspree.io),
-  [Web3Forms](https://web3forms.com), or Netlify Forms by changing the form's
-  `action` and `method` attributes.
-- **Newsletter** — currently a client-side stub. Connect Mailchimp / Buttondown
-  / Brevo by replacing the submit handler at the bottom of the JS.
-
-## Accessibility & SEO
-
-- Semantic HTML5 (`header`, `nav`, `section`, `footer`)
-- Proper alt text, ARIA labels on icon buttons
-- Mobile-friendly with a slide-down menu
-- Meta description + theme-color set
-- Smooth scroll-spy nav highlighting
-- Respects user's OS-level dark-mode preference on first visit
-
-## File
-
-The complete site is `index.html` — open it directly in a browser to preview.
+Mohammed Hussain, Computer Science student at Queen Mary University of London GitHub
