@@ -717,11 +717,11 @@
             <div class="grid grid-cols-2 gap-3 md:gap-4">
               <div>
                 <div class="text-[10px] md:text-xs uppercase tracking-wider text-ink-700 dark:text-gray-400">First Khutbah</div>
-                <div class="font-display text-2xl md:text-3xl text-masjid-800 dark:text-white" data-spm-time="jumuah.first">12:15 PM</div>
+                <div class="font-display text-2xl md:text-3xl text-masjid-800 dark:text-white" data-spm-time="jumuah.first">12:30 PM</div>
               </div>
               <div>
                 <div class="text-[10px] md:text-xs uppercase tracking-wider text-ink-700 dark:text-gray-400">Second Khutbah</div>
-                <div class="font-display text-2xl md:text-3xl text-masjid-800 dark:text-white" data-spm-time="jumuah.second">1:00 PM</div>
+                <div class="font-display text-2xl md:text-3xl text-masjid-800 dark:text-white" data-spm-time="jumuah.second">1:15 PM</div>
               </div>
             </div>
 
@@ -1466,8 +1466,8 @@
   let _spmLoadedKey = '';
 
   // On Fridays, the Dhuhr prayer is replaced by Jumu'ah. Two khutbahs.
-  let JUMUAH_FIRST  = '12:15';   // 12:15 PM (overridden by settings.jumuah.first)
-  let JUMUAH_SECOND = '13:00';   // 1:00 PM (overridden by settings.jumuah.second)
+  let JUMUAH_FIRST  = '12:30';   // 12:30 PM (overridden by settings.jumuah.first)
+  let JUMUAH_SECOND = '13:15';   // 1:15 PM (overridden by settings.jumuah.second)
   function isFriday(){ return new Date().getDay() === 5; }
 
   function todayKey(d = new Date()){
@@ -1814,7 +1814,7 @@
     { id:"a-0", title:"Eid ul-Adha prayer arrangements", body:"Eid ul-Adha prayer times will be announced here, and on our YouTube and Facebook pages, closer to the date.", date:"2026-05-20", pinned:true }
   ];
   const EVENTS_FALLBACK = [
-    { title:"Friday Khutbah",    date:"Recurring",                  time:"1:20 PM & 2:10 PM", description:"Two khutbahs every Friday — first at 1:20pm, second at 2:10pm.", type:"Weekly" },
+    { title:"Friday Khutbah",    date:"Recurring",                  time:"12:30 PM & 1:15 PM", description:"Two khutbahs every Friday — first at 12:30pm, second at 1:15pm.", type:"Weekly" },
     { title:"Tafsir Circle",     date:"Every Wednesday",            time:"After Isha",        description:"Informal evening circle in the main prayer hall — open to all.", type:"Weekly" },
     { title:"Ramadan Programme", date:"Ramadan 1448 AH",            time:"Daily",             description:"Nightly Tarawih, daily Iftar gatherings, last 10 nights I'tikaf.", type:"Annual" },
     { title:"Eid Prayer",        date:"Eid ul-Fitr / Eid ul-Adha",  time:"Morning",           description:"Eid prayer details announced closer to the date — follow our YouTube & Facebook.", type:"Annual" },
@@ -3021,8 +3021,8 @@
     /* Window: 30 minutes before the first khutbah → 60 minutes after the second */
     if (!isFriday()) return false;
     const now = new Date();
-    const [fh, fm] = String(JUMUAH_FIRST  || '13:20').split(':').map(Number);
-    const [sh, sm] = String(JUMUAH_SECOND || '14:10').split(':').map(Number);
+    const [fh, fm] = String(JUMUAH_FIRST  || '12:30').split(':').map(Number);
+    const [sh, sm] = String(JUMUAH_SECOND || '13:15').split(':').map(Number);
     const start = new Date(now); start.setHours(fh, fm - 30, 0, 0);
     const end   = new Date(now); end.setHours(sh, sm + 60, 0, 0);
     return now >= start && now <= end;
